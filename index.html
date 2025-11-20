@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎯 Trivia - Gestión de Proyecto | UNAD</title>
+    <title>🎯 Trivia - Gestión de Proyectos | UNAD</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -387,7 +387,147 @@
                 flex-direction: column;
             }
         }
-    </style>
+    
+
+/* Estilos para la pantalla de registro de estudiantes */
+.registration-form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0047AB;
+    font-size: 1.1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0047AB;
+    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.1);
+}
+
+.form-group input.valid {
+    border-color: #28a745;
+    background-color: #f8fff9;
+}
+
+.form-group input.invalid {
+    border-color: #dc3545;
+    background-color: #fff8f8;
+}
+
+.input-feedback {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.input-feedback.success {
+    color: #28a745;
+}
+
+.input-feedback.error {
+    color: #dc3545;
+}
+
+.privacy-notice {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.privacy-notice p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: #0047AB;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 2;
+}
+
+.btn-primary:hover {
+    background-color: #003d96;
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive para pantalla de registro */
+@media (max-width: 600px) {
+    .registration-form {
+        padding: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn-secondary, .btn-primary {
+        flex: none;
+    }
+}
+
+</style>
 </head>
 <body>
     <div class="container">
@@ -419,7 +559,7 @@
                         </ul>
                     </div>
 
-                    <button class="btn" onclick="showConfigScreen()">
+                    <button class="btn" onclick="showConfigScreenWithRegistration()">
                         🚀 ¡Empezar a Jugar!
                     </button>
 
@@ -428,6 +568,59 @@
                     </button>
                 </div>
             </div>
+        <!-- Pantalla de Registro de Estudiante -->
+        <div id="student-registration-screen" class="screen">
+            <div class="screen-content">
+                <div class="header">
+                    <h1>👨‍🎓 Registro de Estudiante</h1>
+                    <p>Por favor ingresa tus datos antes de comenzar el juego</p>
+                </div>
+
+                <div class="registration-form">
+                    <div class="form-group">
+                        <label for="studentName">
+                            👤 Nombre Completo:
+                        </label>
+                        <input 
+                            type="text" 
+                            id="studentName" 
+                            placeholder="Ingresa tu nombre completo"
+                            maxlength="100"
+                            required
+                        >
+                        <div class="input-feedback" id="nameFeedback"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentID">
+                            🆔 Documento de Identidad:
+                        </label>
+                        <input 
+                            type="text" 
+                            id="studentID" 
+                            placeholder="Número de cédula o documento"
+                            maxlength="20"
+                            required
+                        >
+                        <div class="input-feedback" id="idFeedback"></div>
+                    </div>
+
+                    <div class="privacy-notice">
+                        <p>🔒 <strong>Privacidad:</strong> Tus datos se utilizan únicamente para registro académico y seguimiento del progreso en el curso.</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="goBackToWelcome()" class="btn-secondary">
+                            ← Regresar
+                        </button>
+                        <button onclick="validateAndContinue()" class="btn-primary">
+                            Continuar →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
             <!-- Pantalla de Configuración -->
             <div class="screen" id="config-screen">
@@ -607,7 +800,7 @@
                     <button class="btn" onclick="shareScore()">
                         📤 Compartir Puntuación
                     </button>
-                    <button class="btn btn-success" onclick="showConfigScreen()">
+                    <button class="btn btn-success" onclick="showConfigScreenWithRegistration()">
                         🔄 Jugar de Nuevo
                     </button>
                     <button class="btn btn-secondary" onclick="showWelcomeScreen()">
@@ -637,9 +830,440 @@
     </div>
 
     <script>
+
+/*
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    CONFIGURACIÓN DEL GOOGLE FORM                             ║
+║                                                                              ║
+║  INSTRUCCIONES PARA EL DOCENTE:                                             ║
+║                                                                              ║
+║  1. Crear un Google Form con los siguientes campos (en orden):             ║
+║     - Nombre de la actividad (texto corto)                                  ║
+║     - Nombre completo (texto corto)                                         ║
+║     - Documento de identidad (texto corto)                                  ║
+║     - Puntaje obtenido (texto corto o número)                               ║
+║     - Máximo de puntos (texto corto o número)                               ║
+║     - Porcentaje (texto corto)                                              ║
+║                                                                              ║
+║  2. Obtener los entry IDs:                                                  ║
+║     - Abrir el formulario en modo "vista previa"                            ║
+║     - Click derecho en el primer campo → "Inspeccionar"                     ║
+║     - Buscar: name="entry.XXXXXXX"                                          ║
+║     - Copiar el número después de "entry."                                  ║
+║     - Repetir para cada campo                                               ║
+║                                                                              ║
+║  3. Obtener la URL base del formulario:                                     ║
+║     - En el formulario, click en "Enviar"                                   ║
+║     - Copiar el enlace                                                      ║
+║     - La URL tiene formato:                                                  ║
+║       https://docs.google.com/forms/d/e/[ID_LARGO]/viewform                 ║
+║                                                                              ║
+║  4. Reemplazar los valores en GOOGLE_FORM_CONFIG abajo                      ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
+
+// ============================================================================
+// CONFIGURACIÓN DEL GOOGLE FORM (DOCENTE: Reemplazar con sus valores)
+// ============================================================================
+const GOOGLE_FORM_CONFIG = {
+    // Configuración del formulario de Google del usuario
+    FORM_BASE: "https://docs.google.com/forms/d/e/1FAIpQLSczh7fa309CJtxWEI5oClVhhgNbha7CuoaFYT45ssW0tFeU7Q/viewform?usp=pp_url",
+
+    // Entry IDs extraídos del formulario real
+    ENTRY: {
+        Nombre_Actividad: "entry.366340186",    // Campo: Nombre de la actividad
+        Nombre_Completo: "entry.121349017",     // Campo: Nombre completo
+        ID_Alumno: "entry.51683756",           // Campo: Documento de identidad
+        Puntaje: "entry.995555830",            // Campo: Puntaje obtenido
+        Maximo_Puntos: "entry.1382745818",     // Campo: Máximo de puntos
+        Porcentaje: "entry.1769198432"         // Campo: Porcentaje
+    }
+};
+
+// ============================================================================
+// VARIABLES GLOBALES PARA EL REGISTRO DE ESTUDIANTES
+// ============================================================================
+let studentData = {
+    nombre: "",
+    documento: "",
+    isRegistered: false
+};
+
+// ============================================================================
+// FUNCIONES PARA EL REGISTRO DE ESTUDIANTES
+// ============================================================================
+
+// Mostrar pantalla de registro de estudiante
+function showStudentRegistrationScreen() {
+    showScreen('student-registration-screen');
+    document.getElementById('studentName').focus();
+}
+
+// Regresar a la pantalla de bienvenida
+function goBackToWelcome() {
+    showWelcomeScreen();
+}
+
+// Validar campos del formulario en tiempo real
+function setupFormValidation() {
+    const nameInput = document.getElementById('studentName');
+    const idInput = document.getElementById('studentID');
+
+    if (nameInput && idInput) {
+        nameInput.addEventListener('input', validateName);
+        nameInput.addEventListener('blur', validateName);
+
+        idInput.addEventListener('input', validateID);
+        idInput.addEventListener('blur', validateID);
+
+        // Permitir continuar con Enter si los campos son válidos
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && validateForm()) {
+                validateAndContinue();
+            }
+        });
+
+        idInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && validateForm()) {
+                validateAndContinue();
+            }
+        });
+    }
+}
+
+// Validar nombre
+function validateName() {
+    const nameInput = document.getElementById('studentName');
+    const feedback = document.getElementById('nameFeedback');
+    const name = nameInput.value.trim();
+
+    if (name.length < 2) {
+        nameInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ El nombre debe tener al menos 2 caracteres';
+        return false;
+    } else if (name.length > 100) {
+        nameInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ El nombre es demasiado largo';
+        return false;
+    } else if (!/^[a-záéíóúüñA-ZÁÉÍÓÚÜÑ\s]+$/.test(name)) {
+        nameInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ Solo se permiten letras y espacios';
+        return false;
+    } else {
+        nameInput.className = 'valid';
+        feedback.className = 'input-feedback success';
+        feedback.textContent = '✅ Nombre válido';
+        return true;
+    }
+}
+
+// Validar documento de identidad
+function validateID() {
+    const idInput = document.getElementById('studentID');
+    const feedback = document.getElementById('idFeedback');
+    const id = idInput.value.trim();
+
+    if (id.length < 5) {
+        idInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ El documento debe tener al menos 5 caracteres';
+        return false;
+    } else if (id.length > 20) {
+        idInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ El documento es demasiado largo';
+        return false;
+    } else if (!/^[0-9a-zA-Z]+$/.test(id)) {
+        idInput.className = 'invalid';
+        feedback.className = 'input-feedback error';
+        feedback.textContent = '⚠️ Solo se permiten números y letras';
+        return false;
+    } else {
+        idInput.className = 'valid';
+        feedback.className = 'input-feedback success';
+        feedback.textContent = '✅ Documento válido';
+        return true;
+    }
+}
+
+// Validar formulario completo
+function validateForm() {
+    return validateName() && validateID();
+}
+
+// Validar y continuar al juego
+function validateAndContinue() {
+    if (!validateForm()) {
+        alert('⚠️ Por favor corrige los errores en el formulario antes de continuar.');
+        return;
+    }
+
+    // Guardar datos del estudiante
+    studentData.nombre = document.getElementById('studentName').value.trim();
+    studentData.documento = document.getElementById('studentID').value.trim();
+    studentData.isRegistered = true;
+
+    // Mostrar mensaje de confirmación
+    showRegistrationConfirmation();
+}
+
+// Mostrar confirmación de registro
+function showRegistrationConfirmation() {
+    const confirmationHTML = `
+        <div style="background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <h3>✅ Registro Exitoso</h3>
+            <p><strong>Nombre:</strong> ${studentData.nombre}</p>
+            <p><strong>Documento:</strong> ${studentData.documento}</p>
+            <p>¡Listo para comenzar el juego!</p>
+        </div>
+    `;
+
+    // Crear y mostrar modal de confirmación
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    `;
+
+    const modalContent = document.createElement('div');
+    modalContent.style.cssText = `
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+    `;
+
+    modalContent.innerHTML = confirmationHTML + `
+        <button onclick="closeConfirmationAndStart()" class="btn-primary" style="margin-top: 20px; width: 100%;">
+            🎮 Comenzar Juego
+        </button>
+    `;
+
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+
+    // Guardar referencia al modal
+    window.registrationModal = modal;
+}
+
+// Cerrar confirmación e iniciar juego
+function closeConfirmationAndStart() {
+    if (window.registrationModal) {
+        document.body.removeChild(window.registrationModal);
+        delete window.registrationModal;
+    }
+    showConfigScreen();
+}
+
+// ============================================================================
+// FUNCIONES PARA GOOGLE FORMS
+// ============================================================================
+
+// Calcular puntuación máxima posible
+function calculateMaxScore(questionCount) {
+    // Puntuación base: 100 puntos por pregunta
+    const basePoints = questionCount * 100;
+
+    // Puntos bonus máximos posibles:
+    // Si todas las respuestas son correctas, habrá rachas de bonificación
+    let maxBonusPoints = 0;
+
+    // Bonus por racha de 3 correctas: +50 puntos cada 3 preguntas
+    if (questionCount >= 3) {
+        const streakOf3 = Math.floor(questionCount / 3);
+        maxBonusPoints += streakOf3 * 50;
+    }
+
+    // Bonus por racha de 5 correctas: +100 puntos cada 5 preguntas
+    if (questionCount >= 5) {
+        const streakOf5 = Math.floor(questionCount / 5);
+        maxBonusPoints += streakOf5 * 100;
+    }
+
+    return basePoints + maxBonusPoints;
+}
+
+// Enviar datos a Google Forms
+function submitToGoogleForm(score, questionCount) {
+    // Verificar que el estudiante esté registrado
+    if (!studentData.isRegistered) {
+        alert('⚠️ Error: No hay datos de estudiante registrados.');
+        return;
+    }
+
+    // Verificar configuración del formulario
+    if (GOOGLE_FORM_CONFIG.FORM_BASE.includes('[REEMPLAZAR_CON_TU_FORM_ID]') || 
+        GOOGLE_FORM_CONFIG.ENTRY.Nombre_Actividad === 'entry.XXXXXX') {
+        alert('⚠️ El docente debe configurar el Google Form antes de usar esta funcionalidad.\n\nPor favor contacta a tu profesor.');
+        return;
+    }
+
+    const maxScore = calculateMaxScore(questionCount);
+    const totalPercentage = ((score / maxScore) * 100).toFixed(2);
+
+    const params = new URLSearchParams();
+
+    // Agregar parámetros al formulario
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.Nombre_Actividad, "Juego: Trivia Gestión de Proyectos");
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.Nombre_Completo, studentData.nombre);
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.ID_Alumno, studentData.documento);
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.Puntaje, String(score));
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.Maximo_Puntos, String(maxScore));
+    params.set(GOOGLE_FORM_CONFIG.ENTRY.Porcentaje, `${totalPercentage}%`);
+
+    const url = GOOGLE_FORM_CONFIG.FORM_BASE + "&" + params.toString();
+
+    // Abrir el formulario en una nueva pestaña
+    const formWindow = window.open(url, '_blank');
+
+    if (formWindow) {
+        // Mostrar mensaje de confirmación
+        showSubmissionConfirmation(score, maxScore, totalPercentage);
+    } else {
+        alert('⚠️ No se pudo abrir el formulario. Por favor permite ventanas emergentes y vuelve a intentar.');
+    }
+}
+
+// Mostrar confirmación de envío
+function showSubmissionConfirmation(score, maxScore, percentage) {
+    const confirmationHTML = `
+        <div style="background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; padding: 20px; border-radius: 8px; text-align: center;">
+            <h3>📤 Datos Enviados al Profesor</h3>
+            <p><strong>Estudiante:</strong> ${studentData.nombre}</p>
+            <p><strong>Documento:</strong> ${studentData.documento}</p>
+            <p><strong>Puntuación:</strong> ${score} / ${maxScore} puntos (${percentage}%)</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                ✅ Se ha abierto una nueva ventana con el formulario de Google.<br>
+                Por favor completa y envía el formulario para finalizar el registro.
+            </p>
+        </div>
+    `;
+
+    // Agregar a la pantalla de resultados
+    const resultsScreen = document.getElementById('results-screen');
+    if (resultsScreen) {
+        const existingConfirmation = resultsScreen.querySelector('.submission-confirmation');
+        if (existingConfirmation) {
+            existingConfirmation.remove();
+        }
+
+        const confirmationDiv = document.createElement('div');
+        confirmationDiv.className = 'submission-confirmation';
+        confirmationDiv.innerHTML = confirmationHTML;
+
+        const resultsContent = resultsScreen.querySelector('.screen-content');
+        if (resultsContent) {
+            resultsContent.appendChild(confirmationDiv);
+        }
+    }
+}
+
+
+
+// ============================================================================
+// MODIFICACIONES AL CÓDIGO EXISTENTE
+// ============================================================================
+
+// Modificar la función showWelcomeScreen para incluir el registro
+function showWelcomeScreen() {
+    // Resetear datos del estudiante si se regresa al inicio
+    studentData = {
+        nombre: "",
+        documento: "",
+        isRegistered: false
+    };
+
+    showScreen('welcome-screen');
+}
+
+// Modificar la función para ir a configuración (interceptar para registro)
+function showConfigScreenWithRegistration() {
+    if (!studentData.isRegistered) {
+        showStudentRegistrationScreen();
+    } else {
+        showConfigScreen();
+    }
+}
+
+// Modificar la función endGame para incluir el botón de envío
+function endGameWithSubmission() {
+    // 1. Corregimos el selector: Usamos getElementById directamente
+    const resultsScreen = document.getElementById('results-screen');
+
+    // Verificamos que existan los datos y la pantalla
+    if (resultsScreen && studentData.isRegistered) {
+        
+        // 2. Limpieza: Si ya existe un botón de envío previo, lo borramos para no duplicar
+        const existingBtn = document.getElementById('google-submit-container');
+        if (existingBtn) {
+            existingBtn.remove();
+        }
+
+        // 3. Crear el contenedor del botón
+        const submitContainer = document.createElement('div');
+        submitContainer.id = 'google-submit-container'; // Le damos un ID para controlarlo
+        submitContainer.innerHTML = `
+            <div style="margin: 20px 0; padding: 15px; background: #e8f0fe; border-radius: 10px; border: 1px solid #d2e3fc;">
+                <h4 style="color: #1967d2; margin-bottom: 10px;">🎓 Registro de Notas</h4>
+                <p style="margin-bottom: 15px; font-size: 0.9rem;">
+                   Has completado el juego como <strong>${studentData.nombre}</strong>.
+                   <br>Envía tu puntuación oficial al docente ahora.
+                </p>
+                <button onclick="submitToGoogleForm(score, selectedQuestionCount)" class="btn-primary" style="width: 100%; font-size: 1.1rem; padding: 12px;">
+                    📤 Enviar Nota a Google Forms
+                </button>
+            </div>
+        `;
+
+        // 4. Insertar el botón en la posición correcta
+        // Lo ponemos justo antes de los botones de navegación (Jugar de nuevo, Inicio)
+        // Buscamos el último div que contiene los botones
+        const actionButtonsDiv = resultsScreen.lastElementChild;
+        
+        // Insertamos nuestro botón ANTES de los botones de navegación
+        resultsScreen.insertBefore(submitContainer, actionButtonsDiv);
+    }
+}
+
+// Configurar validación de formularios al cargar la página
+function initializeRegistrationFeatures() {
+    // Configurar validación de formularios cuando se muestre la pantalla de registro
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                const target = mutation.target;
+                if (target.id === 'student-registration-screen' && target.classList.contains('active')) {
+                    setTimeout(setupFormValidation, 100);
+                }
+            }
+        });
+    });
+
+    const registrationScreen = document.getElementById('student-registration-screen');
+    if (registrationScreen) {
+        observer.observe(registrationScreen, { attributes: true });
+    }
+}
+
+
         // Variables globales del juego
         let currentQuestion = 0;
         let score = 0;
+        let selectedQuestionCount = 10;
         let correctAnswers = 0;
         let streak = 0;
         let maxStreak = 0;
@@ -1243,7 +1867,7 @@
         // Iniciar juego
         function startGame() {
             const gameMode = document.querySelector('input[name="gameMode"]:checked').value;
-            const questionCount = parseInt(document.querySelector('input[name="questionCount"]:checked').value);
+            selectedQuestionCount = parseInt(document.querySelector('input[name="questionCount"]:checked').value);
             const useTimer = document.querySelector('input[name="timer"]:checked').value === 'true';
 
             if (gameMode === 'category' && !selectedCategory) {
@@ -1273,7 +1897,7 @@
             }
 
             // Mezclar y limitar preguntas
-            gameQuestions = shuffleArray(gameQuestions).slice(0, questionCount);
+            gameQuestions = shuffleArray(gameQuestions).slice(0, selectedQuestionCount);
 
             // Configurar timer
             if (useTimer) {
@@ -1428,62 +2052,66 @@
 
         // Mostrar resultados finales
         function showResults() {
-            const percentage = Math.round((correctAnswers / gameQuestions.length) * 100);
+    const percentage = Math.round((correctAnswers / gameQuestions.length) * 100);
 
-            // Determinar medalla y mensaje
-            let medal, title, message;
-            if (percentage >= 90) {
-                medal = '🥇';
-                title = '¡Excelente! Eres un experto';
-                message = 'Dominas perfectamente los conceptos de gestión de proyectos. ¡Felicitaciones!';
-            } else if (percentage >= 75) {
-                medal = '🥈';
-                title = '¡Muy bien! Buen conocimiento';
-                message = 'Tienes un sólido entendimiento de gestión de proyectos. ¡Sigue así!';
-            } else if (percentage >= 60) {
-                medal = '🥉';
-                title = 'Bien hecho, sigue estudiando';
-                message = 'Vas por buen camino. Repasa algunos conceptos para mejorar aún más.';
-            } else {
-                medal = '📚';
-                title = 'Sigue practicando';
-                message = 'Te recomiendo revisar las diapositivas del CIPAS y volver a intentar.';
-            }
-
-            // Actualizar elementos de la pantalla
-            document.getElementById('medal-display').textContent = medal;
-            document.getElementById('results-title').textContent = title;
-            document.getElementById('final-score').textContent = score;
-            document.getElementById('correct-percentage').textContent = percentage + '%';
-
-            // Encontrar mejor categoría
-            let bestCategory = '';
-            let bestPercentage = 0;
-
-            Object.keys(categoryStats).forEach(category => {
-                const stats = categoryStats[category];
-                if (stats.total > 0) {
-                    const catPercentage = (stats.correct / stats.total) * 100;
-                    if (catPercentage > bestPercentage) {
-                        bestPercentage = catPercentage;
-                        bestCategory = category;
-                    }
-                }
-            });
-
-            document.getElementById('best-category').textContent = bestCategory || 'N/A';
-            document.getElementById('performance-summary').textContent = message;
-
-            // Guardar en ranking
-            saveToRanking(score, percentage);
-
-            showScreen('results-screen');
-
-            // Efecto confetti si es excelente
-            if (percentage >= 90) {
-                createConfetti();
-            }
+        // Determinar medalla y mensaje
+        let medal, title, message;
+        if (percentage >= 90) {
+            medal = '🥇';
+            title = '¡Excelente! Eres un experto';
+            message = 'Dominas perfectamente los conceptos de gestión de proyectos. ¡Felicitaciones!';
+        } else if (percentage >= 75) {
+            medal = '🥈';
+            title = '¡Muy bien! Buen conocimiento';
+            message = 'Tienes un sólido entendimiento de gestión de proyectos. ¡Sigue así!';
+        } else if (percentage >= 60) {
+            medal = '🥉';
+            title = 'Bien hecho, sigue estudiando';
+            message = 'Vas por buen camino. Repasa algunos conceptos para mejorar aún más.';
+        } else {
+            medal = '📚';
+            title = 'Sigue practicando';
+            message = 'Te recomiendo revisar las diapositivas del CIPAS y volver a intentar.';
         }
+
+        // Actualizar elementos de la pantalla
+        document.getElementById('medal-display').textContent = medal;
+        document.getElementById('results-title').textContent = title;
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('correct-percentage').textContent = percentage + '%';
+
+        // Encontrar mejor categoría
+        let bestCategory = '';
+        let bestPercentage = 0;
+
+        Object.keys(categoryStats).forEach(category => {
+            const stats = categoryStats[category];
+            if (stats.total > 0) {
+                const catPercentage = (stats.correct / stats.total) * 100;
+                if (catPercentage > bestPercentage) {
+                    bestPercentage = catPercentage;
+                    bestCategory = category;
+                }
+            }
+        });
+
+        document.getElementById('best-category').textContent = bestCategory || 'N/A';
+        document.getElementById('performance-summary').textContent = message;
+
+        // Guardar en ranking
+        saveToRanking(score, percentage);
+
+        showScreen('results-screen');
+
+        // Efecto confetti si es excelente
+        if (percentage >= 90) {
+            createConfetti();
+        }
+
+        // --- CORRECCIÓN IMPORTANTE AQUÍ ---
+        // Llamamos a la función que muestra el botón de envío
+        endGameWithSubmission();
+    }
 
         // Funciones del timer
         function startTimer() {
@@ -1709,6 +2337,12 @@
             console.log('🎯 Trivia de Gestión de Proyectos UNAD iniciada');
             console.log(`📚 ${questionBank.length} preguntas cargadas`);
         });
+    
+
+    // Inicializar funciones de registro al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeRegistrationFeatures();
+    });
     </script>
 </body>
 </html>
